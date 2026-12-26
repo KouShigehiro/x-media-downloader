@@ -1,0 +1,36 @@
+appId: com.xmediadownloader.app
+productName: X媒体下载器
+directories:
+  buildResources: build
+  output: release
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{.gitignore,README.md}'
+asarUnpack:
+  - resources/**
+win:
+  executableName: XMediaDownloader
+  icon: build/icon.png
+  target:
+    - nsis
+    - msi
+    - portable
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+msi:
+  artifactName: ${name}-${version}-setup.${ext}
+  perMachine: true
+  shortcutName: ${productName}
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  runAfterFinish: true
+  upgradeCode: 8E4B2C6A-9D3F-4E5A-B7C1-2F0D8A6E4C93
+portable:
+  artifactName: ${name}-${version}-portable.${ext}
+npmRebuild: false

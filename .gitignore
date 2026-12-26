@@ -1,0 +1,16 @@
+# Node / Electron
+node_modules/
+out/
+release/
+build/
+dist/
+*.log
+*.tsbuildinfo
+.vite
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
